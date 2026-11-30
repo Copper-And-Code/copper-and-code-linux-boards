@@ -8,3 +8,6 @@ __pycache__/
 # Working notes and plans for the agents, local only
 prompts/
 build/
+
+# Libretro cores, patches and settings built locally only (scripts/build_retro.sh)
+scripts/retro/local/

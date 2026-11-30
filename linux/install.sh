@@ -122,6 +122,8 @@ if [ -f "$SOURCE/mpy-retro" ]; then
     done
     # The cores' options: the user's own changes are kept.
     [ -e "$PREFIX/retro/options.cfg" ] || put "$SOURCE/retro-options.cfg" "$PREFIX/retro/options.cfg" 0644
+    # Extensions and BIOS romsets of the cores built locally (empty when there are none).
+    [ -f "$SOURCE/retro-systems.txt" ] && put "$SOURCE/retro-systems.txt" "$PREFIX/retro/systems.txt" 0644
 fi
 put "$SOURCE/mpy-usb-composite.sh" "$PREFIX/bin/mpy-usb-composite" 0755
 put "$SOURCE/mpy_launcher.py" "$PREFIX/lib/mpy_launcher.py" 0644

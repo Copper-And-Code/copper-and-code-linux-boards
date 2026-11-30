@@ -7,9 +7,9 @@
 #   mpy_retro.games()                    # [(name, path), ...] in /usr/local/mpy/fs/games
 #   mpy_retro.play(path)                 # (exit status, the frontend's last messages)
 #
-# The core comes from the game's extension (SYSTEMS); MPY_GAMES names another games folder. The
-# games, and the ROMs some cores need (the C64's, in /usr/local/mpy/retro/system/c64), are the
-# user's own files: none comes with the board.
+# The core comes from the game's extension (SYSTEMS, and LOCAL_SYSTEMS for cores built locally);
+# MPY_GAMES names another games folder. The games, and the ROMs some cores need (the C64's, in
+# /usr/local/mpy/retro/system/c64), are the user's own files: none comes with the board.
 
 import os
 import time
@@ -18,18 +18,56 @@ FRONTEND = "/usr/local/mpy/bin/mpy-retro"
 CORES = "/usr/local/mpy/retro/cores"
 GAMES = os.getenv("MPY_GAMES") or "/usr/local/mpy/fs/games"
 SYSTEMS = {
-    "smc": "snes9x2005",
-    "sfc": "snes9x2005",
-    "fig": "snes9x2005",
-    "swc": "snes9x2005",
     "prg": "c64",
     "d64": "c64",
     "crt": "c64",
-    "zip": "fbneo",  # arcade romsets (Neo Geo, CPS1, CPS2, ...), as FBNeo names them
 }
-# Romsets that are BIOSes, not games: kept next to the games (FBNeo looks there), not listed.
-BIOS = ("neogeo", "pgm", "qsound", "decocass", "isgsm", "midssio", "nmk004", "ym2608", "cchip",
-        "bubsys", "coleco", "msx", "spectrum", "namcoc69", "namcoc70", "namcoc75")
+# Romsets that are BIOSes, not games: kept next to the games, not listed.
+BIOS = ()
+# Cores built locally (scripts/build_retro.sh) describe themselves in LOCAL_SYSTEMS, one entry per
+# line (the Games app shows them):
+#   ext EXT CORE            a game's extension and its core
+#   bios NAME               a romset that is a BIOS, not listed
+#   system EXT NAME         the tab a game with that extension goes in (tabs in this order)
+#   folder DIR NAME         ... or the tab of the games in a folder of that name
+#   help NAME|TEXT          the keys of that tab; short NAME|TEXT for small screens ("\n" a new line)
+LOCAL_SYSTEMS = "/usr/local/mpy/retro/systems.txt"
+TAB_NAMES = {}
+FOLDER_NAMES = {}
+TAB_ORDER = []
+HELP = {}
+HELP_SHORT = {}
+
+
+def _load_local(path=LOCAL_SYSTEMS):
+    global BIOS
+    bios = list(BIOS)
+    try:
+        with open(path) as stream:
+            for line in stream:
+                line = line.strip()
+                if not line or line[0] == "#":
+                    continue
+                kind, _, rest = line.partition(" ")
+                fields = rest.split()
+                if kind == "ext" and len(fields) == 2:
+                    SYSTEMS[fields[0].lower()] = fields[1]
+                elif kind == "bios" and len(fields) == 1:
+                    bios.append(fields[0].lower())
+                elif kind in ("system", "folder") and len(fields) >= 2:
+                    name = rest.split(None, 1)[1]
+                    (TAB_NAMES if kind == "system" else FOLDER_NAMES)[fields[0].lower()] = name
+                    if name not in TAB_ORDER:
+                        TAB_ORDER.append(name)
+                elif kind in ("help", "short") and "|" in rest:
+                    name, text = rest.split("|", 1)
+                    (HELP if kind == "help" else HELP_SHORT)[name.strip()] = text.replace("\\n", "\n")
+    except OSError:
+        pass
+    BIOS = tuple(bios)
+
+
+_load_local()
 
 
 def _extension(path):

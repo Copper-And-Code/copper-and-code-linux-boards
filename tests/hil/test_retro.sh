@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 # mpy-retro on the board: one game for 15 seconds, full screen, with the board's own environment
-# (rotation, sound device). Passes when the core keeps its own speed (60 frames a second for the
-# SNES, 50 for the PAL C64) and nearly every frame is shown.
+# (rotation, sound device). Passes when the core keeps its own speed (the rate it declares: 50
+# frames a second for the PAL C64) and nearly every frame is shown.
 #
 #   tests/hil/test_retro.sh GAME_ON_THE_BOARD [CORE] [BOARD]
-#   MPY_SSH_ALIAS=stm32mp157c-dk2 tests/hil/test_retro.sh "/usr/local/mpy/fs/games/snes/My game.sfc"
+#   MPY_SSH_ALIAS=stm32mp157c-dk2 tests/hil/test_retro.sh "/usr/local/mpy/fs/games/c64/My game.d64"
 #
 # The game is yours, already on the board: none comes with this repository. MicroPython stops
 # for the test (the screen is the frontend's) and starts again after it.
 set -euo pipefail
 GAME=${1:?usage: test_retro.sh GAME_ON_THE_BOARD [CORE] [BOARD]}
-CORE=${2:-/usr/local/mpy/retro/cores/snes9x2005_libretro.so}
+CORE=${2:-/usr/local/mpy/retro/cores/c64_libretro.so}
 BOARD=${3:-192.168.7.1}
 SSH_OPTIONS=(-o BatchMode=yes -o ConnectTimeout=5)
 [[ -n ${MPY_SSH_ALIAS:-} ]] && SSH_OPTIONS+=(-o "HostKeyAlias=$MPY_SSH_ALIAS")
@@ -29,7 +29,7 @@ python3 - "$OUTPUT" <<'EOF'
 import re, sys
 text = sys.argv[1]
 match = re.search(r"([\d.]+) fps, ([\d.]+) shown a second", text)
-target = re.search(r"mpy-retro: .*, ([\d.]+) fps\n", text)  # the core's own rate: 60 SNES, 50 C64
+target = re.search(r"mpy-retro: .*, ([\d.]+) fps\n", text)  # the core's own rate (50 for the PAL C64)
 if not match or not target:
     sys.exit("FAIL: no frame counts")
 fps, shown, wanted = float(match.group(1)), float(match.group(2)), float(target.group(1))

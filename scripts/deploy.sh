@@ -77,6 +77,11 @@ fi
 if [[ -f $REPO/dist/retro/mpy-retro ]]; then
     stage "$REPO/dist/retro/mpy-retro" mpy-retro
     cp "$REPO/linux/retro-options.cfg" "$STAGE/retro-options.cfg"
+    # Local cores (scripts/build_retro.sh): their options, extensions and BIOS romsets.
+    LOCAL_RETRO=$REPO/scripts/retro/local
+    [[ -f $LOCAL_RETRO/retro-options.cfg ]] && cat "$LOCAL_RETRO/retro-options.cfg" >> "$STAGE/retro-options.cfg"
+    : > "$STAGE/retro-systems.txt"
+    [[ -f $LOCAL_RETRO/systems.txt ]] && cp "$LOCAL_RETRO/systems.txt" "$STAGE/retro-systems.txt"
     mkdir -p "$STAGE/retro-cores"
     cp "$REPO"/dist/retro/cores/*_libretro.so "$STAGE/retro-cores/"
 fi

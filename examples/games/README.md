@@ -5,12 +5,10 @@
 Your games, full screen, through libretro cores. The list is an LVGL app made with Copper and Code Studio
 and its MCP tools; the game is `mpy-retro`, a frontend in C, which has the screen, the sound and the
 keyboard while it runs. When the game ends the list comes back. On the STM32MP157C-DK2 (800×480,
-`project-800x480.json`): SNES through Snes9x2005 and the C64 through the core of `cores/c64`, at
-full speed with every frame drawn; Neo Geo and arcade through FBNeo (romsets as FBNeo names them,
-the Neo Geo BIOS `neogeo.zip` next to the games), most of them at full speed, the heaviest with a
-frame skipped now and then (see the frontend's notes). On the STM32MP135F-DK (480×272,
-`project.json`, the keys in short beside the list) SNES games run with room to spare, about three
-times the speed they need; those with a Super FX chip, the heaviest, now and then a little late.
+`project-800x480.json`) the C64 runs through the core of `cores/c64` at full speed with every frame
+drawn; the STM32MP135F-DK has `project.json` (480×272, the keys in short beside the list). Other
+libretro cores can be built locally and appear in the list by their games' extensions (see the
+frontend's notes).
 
 ## Setting up
 
@@ -18,11 +16,11 @@ times the speed they need; those with a Super FX chip, the heaviest, now and the
 2. Copy your games into `/usr/local/mpy/fs/games` on the board, one folder per system if you like:
 
    ```sh
-   mpremote connect /dev/ttyACM1 mkdir :games/snes
-   mpremote connect /dev/ttyACM1 cp "My game.sfc" :games/snes/
+   mpremote connect /dev/ttyACM1 mkdir :games/c64
+   mpremote connect /dev/ttyACM1 cp "My game.d64" :games/c64/
    ```
 
-   No game comes with the board or this repository: use dumps of cartridges you own. The C64 also
+   No game comes with the board or this repository: use your own. The C64 also
    needs its ROMs, yours too, in `/usr/local/mpy/retro/system/c64/` (see `cores/c64/README.md`).
 3. Upload this project from the Studio and add it to the home menu (`settings.json`, section `home`).
 
