@@ -484,32 +484,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#measured-on-the-stm32mp157c-dk2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Measured on the STM32MP157C-DK2
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#the-c64" class="md-nav__link">
     <span class="md-ellipsis">
       
         The C64
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#neo-geo-and-the-arcade-fbneo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Neo Geo and the arcade: FBNeo
       
     </span>
   </a>
@@ -532,6 +510,17 @@
     <span class="md-ellipsis">
       
         Building
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-cores-built-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other cores, built locally
       
     </span>
   </a>
@@ -665,32 +654,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#measured-on-the-stm32mp157c-dk2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Measured on the STM32MP157C-DK2
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#the-c64" class="md-nav__link">
     <span class="md-ellipsis">
       
         The C64
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#neo-geo-and-the-arcade-fbneo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Neo Geo and the arcade: FBNeo
       
     </span>
   </a>
@@ -713,6 +680,17 @@
     <span class="md-ellipsis">
       
         Building
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-cores-built-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other cores, built locally
       
     </span>
   </a>
@@ -751,47 +729,8 @@
 <p><code>mpy-retro</code> is a libretro frontend in C for these boards: it loads one core (a <code>.so</code>), runs one game
 full screen and gives the screen back to MicroPython when the game ends. An LVGL app chooses the
 game (<a href="../examples/#games">the Games example</a>); the emulation is C, on its own CPU.</p>
-<h2 id="measured-on-the-stm32mp157c-dk2">Measured on the STM32MP157C-DK2<a class="headerlink" href="#measured-on-the-stm32mp157c-dk2" title="Permanent link">&para;</a></h2>
-<p>Snes9x2005, the core of the earlier STM32H743 port, built for the Cortex-A7 at 650 MHz. One core
-emulates, every frame drawn, 600 frames after 1800 of warm-up (its benchmark build, no screen):</p>
-<table>
-<thead>
-<tr>
-<th>Game</th>
-<th style="text-align: right;">Emulation and drawing</th>
-<th style="text-align: right;">Budget</th>
-<th style="text-align: right;">STM32H743 at 480 MHz</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A platform game, 1990</td>
-<td style="text-align: right;">9.2 ms</td>
-<td style="text-align: right;">16.7 ms</td>
-<td style="text-align: right;">24.0 ms</td>
-</tr>
-<tr>
-<td>A racing game in Mode 7, 1990</td>
-<td style="text-align: right;">13.1 ms (slowest 16.1)</td>
-<td style="text-align: right;">16.7 ms</td>
-<td style="text-align: right;">24.9 ms</td>
-</tr>
-<tr>
-<td>An action adventure, 1991</td>
-<td style="text-align: right;">11.3 ms</td>
-<td style="text-align: right;">16.7 ms</td>
-<td style="text-align: right;">26.1 ms</td>
-</tr>
-</tbody>
-</table>
-<p>The final image of the platform game matches the PC build's bit for bit. Through the frontend, with
-the sound pacing it and the scaling on the other CPU, the platform game runs at 60.0 emulated frames
-a second on a 1280×720 monitor and on the turned 800×480 panel. On the panel, 59.8 of them a second
-reach the screen: the panel is switched to its 60 Hz mode (it prefers 50), the scaled and turned
-frame takes 3.6 ms to draw, and three buffers keep a frame that comes while another waits for the
-blank (the few missing come from 60.04 Hz of the SNES against 60.00 of the panel).</p>
 <h2 id="the-c64">The C64<a class="headerlink" href="#the-c64" title="Permanent link">&para;</a></h2>
-<p>The C64 core of the same STM32H743 and RP2350 projects, in this repository as a libretro core
+<p>The C64 core of the STM32H743 and RP2350 projects, in this repository as a libretro core
 (<a href="https://github.com/Copper-And-Code/copper-and-code-linux-boards/tree/main/cores/c64">cores/c64</a>): 6510, CIAs,
 VIC-II, SID, the emulated 1541 and cartridges. <code>.prg</code>, <code>.d64</code> (loaded and run by itself) and <code>.crt</code>
 files start from the Games list. On the STM32MP157C-DK2 it runs at 50.1 emulated and 49.9 shown
@@ -805,97 +744,6 @@ Select moves it to port 1. The Windows key, or Select and Start together, come b
 <a href="https://github.com/Copper-And-Code/copper-and-code-linux-boards/tree/main/cores/c64">the core's notes</a>). The
 demo used to check it, <a href="https://www.linusakesson.net/scene/nine/">Nine</a> by Linus Åkesson, comes
 from its author's page.</p>
-<h2 id="neo-geo-and-the-arcade-fbneo">Neo Geo and the arcade: FBNeo<a class="headerlink" href="#neo-geo-and-the-arcade-fbneo" title="Permanent link">&para;</a></h2>
-<p>FBNeo, the libretro core of reference for the Neo Geo, built for our CPU (<code>platform=rpi2</code>: Cortex-A7
-with NEON) with Cyclone, its 68000 in ARM assembly, which <code>options.cfg</code> turns on (FBNeo leaves it
-off by default, for savestates that match other platforms'; mpy-retro makes none). The full build, which also brings CPS1, CPS2,
-Sega System 16 and the other arcade systems FBNeo knows; romsets are FBNeo's (<code>.zip</code>), the BIOS
-<code>neogeo.zip</code> goes next to the Neo Geo games and is not listed. The Neo Geo runs at 59.19 frames a
-second; measured on the STM32MP157C-DK2:</p>
-<table>
-<thead>
-<tr>
-<th>Game</th>
-<th style="text-align: right;">As fast as it goes (no sound, no pacing)</th>
-<th style="text-align: right;">With the sound pacing it: emulated, shown</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A puzzle game, 1994</td>
-<td style="text-align: right;">74.5</td>
-<td style="text-align: right;">58.8, 58.1</td>
-</tr>
-<tr>
-<td>An action platformer, 1990</td>
-<td style="text-align: right;">71.5</td>
-<td style="text-align: right;"></td>
-</tr>
-<tr>
-<td>A shoot-'em-up, 1998</td>
-<td style="text-align: right;">66.8</td>
-<td style="text-align: right;"></td>
-</tr>
-<tr>
-<td>A shoot-'em-up, 1995</td>
-<td style="text-align: right;">66.6</td>
-<td style="text-align: right;">58.7, 57.7</td>
-</tr>
-<tr>
-<td>A fighting game, 1997</td>
-<td style="text-align: right;">59.4</td>
-<td style="text-align: right;">54.4; with its 68000 at 85 %: 59.1, 45.8</td>
-</tr>
-<tr>
-<td>A fighting game, 1999</td>
-<td style="text-align: right;">56.7</td>
-<td style="text-align: right;">55.0; with its 68000 at 85 %: 59.0, 46.3</td>
-</tr>
-</tbody>
-</table>
-<p>(Measured before Cyclone was on; see below for what it changes.) (As fast as it goes: the first four over their first 15 seconds, mostly the BIOS screen and
-the demo; the two fighting games over a minute, with the sound interpolation off. With the sound: a
-minute each; the emulated frames count the second a game takes to start.)</p>
-<p>Most games keep their speed as they are. The heaviest ones (the fighting games of the late 1990s) have scenes beyond a
-Cortex-A7 at 650 MHz: there the frontend skips drawing a frame when the sound runs low (never two in
-a row), and a game's own options can lower the emulated 68000's clock, as FBNeo allows:
-<code>GAME.opt</code> next to <code>GAME.zip</code> with <code>fbneo-cpu-speed-adjust = "85%"</code>. Then the 1999 fighting game keeps 59.0 frames
-a second, about four in five of them drawn. <code>options.cfg</code> turns FBNeo's sound interpolation off for
-all games (it costs what those games need).</p>
-<p>Two changes take a third off the time of a frame. Cyclone instead of FBNeo's 68000 in C; and FBNeo's
-Z80, which at every memory access and opcode called two functions that only the ZX Spectrum's memory
-contention needs, now has them inline (<code>scripts/retro/fbneo-z80-inline.patch</code>, applied by
-<code>build_retro.sh</code>). A fighting game of 1992, the core's time a frame (<code>perf</code> showed where it went):</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th style="text-align: right;">Its demo, as fast as it goes</th>
-<th style="text-align: right;">A minute of fights, with the sound: emulated, shown a second</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Before</td>
-<td style="text-align: right;">14.4 ms</td>
-<td style="text-align: right;">54.7, 40.9 (77 times the sound ran dry)</td>
-</tr>
-<tr>
-<td>Cyclone</td>
-<td style="text-align: right;">10.1 ms</td>
-<td style="text-align: right;"></td>
-</tr>
-<tr>
-<td>Cyclone and the Z80 inline</td>
-<td style="text-align: right;">9.3 ms</td>
-<td style="text-align: right;">59.1, 58.9 (the sound never ran dry)</td>
-</tr>
-</tbody>
-</table>
-<p>mpy-retro prints these figures when a game ends; the Games app keeps the last game's in
-<code>/run/mpy-retro.log</code>.</p>
-<p>FBNeo is fetched at a fixed commit and built in <code>work/</code>; it has non-commercial terms. The BIOS and
-the games are the user's.</p>
 <h2 id="the-frontend">The frontend<a class="headerlink" href="#the-frontend" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -943,22 +791,52 @@ the games are the user's.</p>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code>mpy-retro<span class="w"> </span>/usr/local/mpy/retro/cores/snes9x2005_libretro.so<span class="w"> </span><span class="s2">"/usr/local/mpy/fs/games/snes/My game.sfc"</span>
+<div class="highlight"><pre><span></span><code>mpy-retro<span class="w"> </span>/usr/local/mpy/retro/cores/c64_libretro.so<span class="w"> </span><span class="s2">"/usr/local/mpy/fs/games/c64/My game.d64"</span>
 </code></pre></div>
+<p>mpy-retro prints the frame rates when a game ends; the Games app keeps the last game's in
+<code>/run/mpy-retro.log</code>.</p>
 <p>Only with the screen free: from MicroPython, <code>mpy_retro.play(path)</code> does it all.</p>
 <h2 id="building">Building<a class="headerlink" href="#building" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>scripts/build_retro.sh<span class="w">      </span><span class="c1"># the cores at a fixed commit, and the frontend, with the board's SDK</span>
+<div class="highlight"><pre><span></span><code>scripts/build_retro.sh<span class="w">      </span><span class="c1"># the frontend and the cores, with the board's SDK</span>
 scripts/deploy.sh<span class="w">           </span><span class="c1"># installs dist/retro/ when present</span>
 </code></pre></div>
-<p>Snes9x2005 and FBNeo are fetched and built in <code>work/</code>; their sources and licenses stay their own
-and are not part of this repository (both have non-commercial terms). The C64 core is in
-<code>cores/c64</code>, MIT. The frontend and <code>libretro.h</code> are MIT. No game, demo or ROM comes with the board
-or this repository.</p>
+<p>The C64 core is in <code>cores/c64</code>, MIT. The frontend and <code>tools/mpy-retro/libretro.h</code> are MIT. No
+game, demo or ROM comes with the board or this repository.</p>
+<h2 id="other-cores-built-locally">Other cores, built locally<a class="headerlink" href="#other-cores-built-locally" title="Permanent link">&para;</a></h2>
+<p>Other libretro cores can be built and installed locally, without changing this repository. Put the
+files in <code>scripts/retro/local/</code>, which git ignores:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cores.txt</code></td>
+<td>One core per line: <code>NAME REPOSITORY COMMIT FOLDER PLATFORM</code> (the folder of its libretro Makefile, its <code>platform=</code>). <code>build_retro.sh</code> fetches each at its commit into <code>work/retro/NAME</code> and builds it</td>
+</tr>
+<tr>
+<td><code>NAME-*.patch</code></td>
+<td>Changes to that core, applied once (<code>git apply</code>)</td>
+</tr>
+<tr>
+<td><code>retro-options.cfg</code></td>
+<td>Its options, appended to the board's <code>options.cfg</code> by <code>deploy.sh</code></td>
+</tr>
+<tr>
+<td><code>systems.txt</code></td>
+<td>Installed as <code>/usr/local/mpy/retro/systems.txt</code>. The games' extensions and the core of each (<code>ext EXT CORE</code>), romsets that are a BIOS (<code>bios NAME</code>), and how the Games app shows them: <code>system EXT NAME</code> and <code>folder DIR NAME</code> for the tabs, <code>help NAME\|TEXT</code> and <code>short NAME\|TEXT</code> for the keys</td>
+</tr>
+</tbody>
+</table>
+<p>The licenses of such cores are their own; respect them, and use only games you own.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <ul>
 <li>More cores, each measured the same way before it is listed: NES, Game Boy, Mega Drive, PC Engine,
   Game Boy Advance, PlayStation.</li>
-<li>A real C64 joystick or SNES pad on the Arduino connector, read by the Cortex-M4.</li>
+<li>A real C64 joystick or a gamepad on the Arduino connector, read by the Cortex-M4.</li>
 </ul>
 
 
