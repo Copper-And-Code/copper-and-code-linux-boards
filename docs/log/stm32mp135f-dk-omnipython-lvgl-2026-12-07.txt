@@ -18,4 +18,11 @@ tests/hil/test_repl.sh over the CDC-ACM port: Ctrl-C in raw paste, soft reset, a
 back to the REPL, TCP REPL: all PASS; the board's main.py put back.
 Owner, by hand: menu, Settings, Radio or Explorer, back to the shell: all ok.
 
-Not yet run: the STM32MP157C-DK2 (same binary).
+STM32MP157C-DK2, the same binary (the MP135 switched off first):
+- trial from /tmp with MPY_DISPLAY_ROTATION=90: LVGL 9.5.0, 800x480, touch indev, the M4 answers
+  (mpy_m4.info) and reads A0; screenshot checked; 8.0 MB free;
+- deploy (MPY_SSH_ALIAS=stm32mp157c-dk2): only the MicroPython binary and the games' files changed,
+  not the m4-examples device tree; installed sha256 = built; rollback binary ...-40-g5bfe789-dirty;
+- tests/hil/test_repl.sh: all PASS; tests/hil/test_m4.sh (I2C5, ADC and read_timed, PWM, SPI4 in
+  8 modes, UART7, Timer, logic analyser, melody, LED and Pin): all PASS;
+- owner, by hand: menu and apps: ok.
