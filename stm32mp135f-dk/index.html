@@ -1209,8 +1209,10 @@ libdrm 2.4.120 and SDL2 2.30.1, but the final MicroPython binaries do not link S
 environment does not export <code>SIZE</code>; the build script therefore sets <code>SIZE</code>, <code>STRIP</code> and <code>READELF</code>
 explicitly with the cross-tool prefix.</p>
 <p>Reproducible builds use <code>scripts/build_mp135.sh</code>. It builds <code>mpy-cross</code> for the host before loading
-the SDK environment and pins MicroPython v1.29.0, lvgl-micropython <code>58d18ce</code> and lvgl-bindings
-<code>7740c2f</code> (LVGL 9.5.0). The validated commands in this development workspace are:</p>
+the SDK environment and pins MicroPython v1.29.0 and the LVGL binding omnipython-lvgl <code>a13f5c7</code>
+(release 9.5.54, LVGL 9.5), from the Copper-And-Code fork: the same commit as the MCU boards. Until
+December 2026 the build used its predecessors, lvgl-micropython <code>58d18ce</code> and lvgl-bindings
+<code>7740c2f</code>, which are no longer on GitHub. The validated commands in this development workspace are:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/devel/lvgl/lvgl-mpy-linux
 scripts/build_mp135.sh<span class="w"> </span>minimal
 scripts/build_mp135.sh<span class="w"> </span>lvgl
