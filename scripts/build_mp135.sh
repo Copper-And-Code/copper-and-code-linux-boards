@@ -13,10 +13,11 @@ set -euo pipefail
 MPY_URL=https://github.com/micropython/micropython.git
 MPY_REF=v1.29.0
 MPY_SHA=0fd6c573ea815774668bbb16b8e197c8822368b2
-LVMP_URL=https://github.com/PyDevices/lvgl-micropython.git
-LVMP_SHA=58d18ce5b48cd7acce609317991627a046f998f8
-BINDINGS_URL=https://github.com/PyDevices/lvgl-bindings.git
-BINDINGS_SHA=7740c2fae0daa10992f5f8fe54acf670a70e2d3b
+# The LVGL binding: omnipython-lvgl (PyDevices), the successor of lvgl-micropython and
+# lvgl-bindings, from the Copper-And-Code fork. a13f5c7 is release 9.5.54 (LVGL 9.5, lvgl
+# 85aa60d), the commit the MCU boards build with (copper-and-code-mcu-boards).
+OPL_URL=https://github.com/Copper-And-Code/omnipython-lvgl.git
+OPL_SHA=a13f5c75e25b8ba5133d7bf6b7a5b09971e3f5dc
 SDK_RELEASE=openstlinux-6.6-yocto-scarthgap-mpu-v26.06.10
 SDK_VERSION=5.0.17-$SDK_RELEASE
 
@@ -62,13 +63,12 @@ MAKE_ARGS=(
 if [[ $MODE == minimal ]]; then
     MAKE_ARGS+=(FROZEN_MANIFEST="$MPY/ports/unix/variants/standard/manifest.py")
 else
-    checkout "$LVMP_URL" "$LVMP_SHA" "$LVMP_SHA" "$WORK_DIR/lvgl-micropython"
-    checkout "$BINDINGS_URL" "$BINDINGS_SHA" "$BINDINGS_SHA" "$WORK_DIR/lvgl-bindings"
-    git -C "$WORK_DIR/lvgl-bindings" submodule update --init --depth 1 lvgl
-    MAKE_ARGS+=(
-        MICROPY_MANIFEST_LVMP_DIR="$WORK_DIR/lvgl-micropython"
-        BINDINGS_DIR="$WORK_DIR/lvgl-bindings"
-    )
+    # The binding, lv_conf.h and LVGL (a submodule) in one repository; its ports/micropython is
+    # the C module and the manifest of $(LVMP_DIR), and finds the rest two levels up.
+    OPL_DIR=$WORK_DIR/omnipython-lvgl
+    checkout "$OPL_URL" "$OPL_SHA" "$OPL_SHA" "$OPL_DIR"
+    git -C "$OPL_DIR" submodule update -q --init --depth 1 lvgl
+    MAKE_ARGS+=(MICROPY_MANIFEST_LVMP_DIR="$OPL_DIR/ports/micropython")
 fi
 
 log "OpenSTLinux SDK"

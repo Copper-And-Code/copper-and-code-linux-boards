@@ -165,4 +165,5 @@ Honestly, today:
 - No vsync: fast full-screen animations can tear.
 - The TCP REPL has no password: it listens only on the USB network.
 
-MicroPython, LVGL and the LVGL binding of PyDevices do the hard work. MIT license.
+MicroPython, LVGL and the LVGL binding of PyDevices,
+[omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl), do the hard work. MIT license.

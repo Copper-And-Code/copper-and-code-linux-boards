@@ -1,0 +1,21 @@
+STM32MP135F-DK: the LVGL binding moved to omnipython-lvgl (2026-12-07)
+
+Why: PyDevices/lvgl-micropython and PyDevices/lvgl-bindings, pinned by scripts/build_mp135.sh
+(58d18ce, 7740c2f), are no longer on GitHub (git ls-remote: not found). Their successor is
+omnipython-lvgl; the build now checks it out from the Copper-And-Code fork at a13f5c7 (release
+9.5.54), the commit of the MCU boards. The fork was synced with PyDevices first (main 7a40e7f ->
+a3565a4); a13f5c7 is in it. LVGL itself is the same commit as before (85aa60d, 9.5).
+
+Build: clean (the old build directory moved aside as build-STM32MP135F_DK-lvgl.old-lvgl-micropython),
+no errors; "no jpegio" notice as before. Binary 1 252 936 bytes, sha256 e4e56d493dc1b2dc...
+
+Trial from /tmp, mpy-repl stopped, nothing installed: MicroPython 1.29.0, LVGL 9.5.0, display
+480x272, touch indev present, a label, a button and a bar drawn (screenshot checked), 7.9 MB free.
+
+Installed with scripts/deploy.sh (previous binary: dist/...-40-g5bfe789-dirty, 1 236 552 bytes, the
+rollback). Service active, installed sha256 = built sha256, the shell on screen.
+tests/hil/test_repl.sh over the CDC-ACM port: Ctrl-C in raw paste, soft reset, a crashing main.py
+back to the REPL, TCP REPL: all PASS; the board's main.py put back.
+Owner, by hand: menu, Settings, Radio or Explorer, back to the shell: all ok.
+
+Not yet run: the STM32MP157C-DK2 (same binary).

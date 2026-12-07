@@ -193,8 +193,9 @@ Honestly, today:
 ## Credits
 
 [MicroPython](https://micropython.org), [LVGL](https://lvgl.io) and the LVGL binding of
-[PyDevices](https://github.com/PyDevices/lvgl-micropython) do the hard work; GStreamer plays the
-audio of the examples.
+PyDevices, [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) (built from the
+[Copper-And-Code fork](https://github.com/Copper-And-Code/omnipython-lvgl)), do the hard work;
+GStreamer plays the audio of the examples.
 
 ## Website
 
