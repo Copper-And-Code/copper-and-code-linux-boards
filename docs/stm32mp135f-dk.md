@@ -176,6 +176,9 @@ Both are stripped ARM EABI5 32-bit executables using `/lib/ld-linux-armhf.so.3`.
 `NEEDED` entries were `libm.so.6`, `libffi.so.8` and `libc.so.6`; Phase 5 adds `libdrm.so.2` to the
 LVGL build for the DRM panel backend.
 
+The table and the results below are the Phase 3 measurements, with LVGL 9.5. The build with
+LVGL 9.6 and its checks on both boards are in `docs/log/stm32mp1-lvgl-9.6-2026-12-08.txt`.
+
 On the board, the LVGL binary reports MicroPython 1.29.0, `sys.platform=linux`, build
 `STM32MP135F_DK` and LVGL 9.5.0. The existing PyDevices fake-display smoke test,
 `tests/hil/t02_lvgl_smoke.py`, passes twice including after `lv.deinit()`; the second scene renders

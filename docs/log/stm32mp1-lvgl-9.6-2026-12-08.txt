@@ -11,8 +11,9 @@ lv_conf.h of 2e14f26 against a13f5c7: the same widgets and fonts; still RGB565
 raise RuntimeError.
 
 Build: with the SDK, from a clean build directory, exit 0. Binary 1 334 856 bytes, sha256
-c30c3dc97bc6aaa3... The first build, from the uncommitted tree, and the rebuild from the branch
-(v0.1-53-gfd1d0ea) give the same bytes.
+c30c3dc97bc6aaa3... The first build, from the uncommitted tree, and the rebuild from the
+committed local work branch (git describe v0.1-53-gfd1d0ea, a local commit squashed into this
+change, with the same source tree) give the same bytes.
 For x86-64 with the same pins: LVGL 9.6.0; lv.obj() before lv.init() raises "LVGL is not
 initialised", and with no display "LVGL could not create the object: is there a display?";
 tests/host/test_touch_evdev.py passes.
