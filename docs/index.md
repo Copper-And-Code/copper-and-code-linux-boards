@@ -29,8 +29,8 @@ through its MCP tools: an AI assistant designed the screens, wrote the code, tri
 Studio's simulator and ran it on the board.
 
 > **Status: [mp135-v0.1](https://github.com/Copper-And-Code/copper-and-code-linux-boards/releases/tag/mp135-v0.1).**
-> Two boards tested, the STM32MP135F-DK and the STM32MP157C-DK2 (the release only on the first;
-> [logs](https://github.com/Copper-And-Code/copper-and-code-linux-boards/tree/main/docs/log)).
+> Two boards: the STM32MP135F-DK tested, the STM32MP157C-DK2 working (see the table below; the
+> release only on the first; [logs](https://github.com/Copper-And-Code/copper-and-code-linux-boards/tree/main/docs/log)).
 > A personal, experimental project for makers, not affiliated with, sponsored or endorsed by any of
 > the manufacturers of the boards and chips it uses; their names only identify the hardware.
 
@@ -160,7 +160,7 @@ See [the STM32MP157C-DK2](stm32mp157c-dk2.md).
 
 Honestly, today:
 
-- Two boards tested, both STM32MP1. The parts for other Linux boards are written but not tried on one yet.
+- Two boards, both STM32MP1: the STM32MP135F-DK tested, the STM32MP157C-DK2 working. The parts for other Linux boards are written but not tried on one yet.
 - Start-up takes about 33 s on the stock OpenSTLinux image.
 - `machine` has `Pin`, and `I2C`, `ADC`, `PWM`, `SPI`, `UART` and `Timer` on the STM32MP157C-DK2, for now: see what's next above.
 - No vsync: fast full-screen animations can tear.

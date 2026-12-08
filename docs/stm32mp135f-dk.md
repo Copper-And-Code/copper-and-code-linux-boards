@@ -151,10 +151,9 @@ the SDK environment and pins MicroPython v1.29.0 and the LVGL binding omnipython
 Code Studio moved on 2026-12-07 to `2e14f26` (tag `v9.6.3-cac.1`, LVGL 9.6: release 9.6.3 with one fix);
 this repository has not moved yet. Until
 December 2026 the build used its predecessors, lvgl-micropython `58d18ce` and lvgl-bindings
-`7740c2f`, which are no longer on GitHub. The validated commands in this development workspace are:
+`7740c2f`, which are no longer on GitHub. The validated commands, from the root of the clone, are:
 
 ```sh
-cd copper-and-code-linux-boards
 scripts/build_mp135.sh minimal
 scripts/build_mp135.sh lvgl
 ```

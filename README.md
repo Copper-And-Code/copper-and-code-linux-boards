@@ -183,7 +183,7 @@ See [the STM32MP157C-DK2](docs/stm32mp157c-dk2.md).
 
 Honestly, today:
 
-- Two boards tested, both STM32MP1. The parts for other Linux boards are written but not tried on one yet.
+- Two boards, both STM32MP1: the STM32MP135F-DK tested, the STM32MP157C-DK2 working. The parts for other Linux boards are written but not tried on one yet.
 - Start-up takes about 33 s on the stock OpenSTLinux image (a smaller image is planned).
 - `machine` has `Pin`, `I2C`, `ADC`, `PWM`, `SPI`, `UART` and `Timer`; not yet `WDT` and `Pin.irq`: see what's next above. Without an MCU, timing is Linux's.
 - No vsync: fast full-screen animations can tear.

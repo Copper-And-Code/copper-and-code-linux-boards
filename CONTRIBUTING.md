@@ -28,6 +28,7 @@ or the SDK, the smoke test that the CI runs:
 
 ```bash
 HOST=1 scripts/build_mp135.sh lvgl
+dist/host/micropython-host-lvgl-<revision> -c "import lvgl, linuxfb, mpy_board"
 python3 tests/host/test_touch_evdev.py
 ```
 

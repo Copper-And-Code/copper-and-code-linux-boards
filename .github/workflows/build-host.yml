@@ -12,9 +12,9 @@ name: build host
 
 on:
   push:
-    paths: [boards/**, modules/**, python/**, tools/**, tests/host/**, scripts/build_mp135.sh, .github/workflows/build-host.yml]
+    paths: [boards/**, modules/**, python/**, tools/**, examples/shell-linux/**, tests/host/**, scripts/build_mp135.sh, .github/workflows/build-host.yml]
   pull_request:
-    paths: [boards/**, modules/**, python/**, tools/**, tests/host/**, scripts/build_mp135.sh, .github/workflows/build-host.yml]
+    paths: [boards/**, modules/**, python/**, tools/**, examples/shell-linux/**, tests/host/**, scripts/build_mp135.sh, .github/workflows/build-host.yml]
   workflow_dispatch:
 
 permissions:

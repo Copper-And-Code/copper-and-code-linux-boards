@@ -1,6 +1,6 @@
 ---
 name: Board
-about: A Linux board this repository does not support yet, or a support that does not work on yours
+about: "A Linux board this repository does not support yet, or a support that does not work on yours"
 labels: board
 ---
 

@@ -11,10 +11,9 @@ gadget CDC-ACM port or TCP over USB networking.
 
 ## Build on the development host
 
-Install the matching OpenSTLinux Developer Package SDK, then run:
+Install the matching OpenSTLinux Developer Package SDK, then run, from the root of the clone:
 
 ```sh
-cd copper-and-code-linux-boards
 scripts/build_mp135.sh lvgl
 scripts/build_mp135_usb.sh
 REV=$(git describe --always --dirty)

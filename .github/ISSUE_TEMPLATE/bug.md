@@ -1,6 +1,6 @@
 ---
 name: Bug
-about: Something on a supported board does not work: the REPL, the display, machine, an example
+about: "Something on a supported board does not work: the REPL, the display, machine, an example"
 labels: bug
 ---
 
@@ -21,4 +21,5 @@ labels: bug
 <!-- the text of any error; `journalctl -u mpy-repl -b` on the board for the REPL or the display -->
 
 **App**
-<!-- if the bug needs one: the smallest main.py or project.json that shows it, attached -->
+<!-- if the bug needs one: the smallest main.py or project.json that shows it, attached.
+     Remove Wi-Fi passwords, tokens and keys first: an issue is public. -->

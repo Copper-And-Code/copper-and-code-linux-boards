@@ -17,7 +17,8 @@ MPY_REF=v1.29.0
 MPY_SHA=0fd6c573ea815774668bbb16b8e197c8822368b2
 # The LVGL binding: omnipython-lvgl (PyDevices), the successor of lvgl-micropython and
 # lvgl-bindings, from the Copper-And-Code fork. a13f5c7 is release 9.5.54 (LVGL 9.5, lvgl
-# 85aa60d), the commit the MCU boards build with (copper-and-code-mcu-boards).
+# 85aa60d). The MCU boards (copper-and-code-mcu-boards) moved to 2e14f26 (v9.6.3-cac.1, LVGL 9.6)
+# on 2026-12-07; this repository has not moved yet.
 OPL_URL=https://github.com/Copper-And-Code/omnipython-lvgl.git
 OPL_SHA=a13f5c75e25b8ba5133d7bf6b7a5b09971e3f5dc
 SDK_RELEASE=openstlinux-6.6-yocto-scarthgap-mpu-v26.06.10
@@ -35,6 +36,7 @@ WORK_DIR=$(mkdir -p "${WORK_DIR:-$REPO/work}" && cd "${WORK_DIR:-$REPO/work}" &&
 SDK_DIR=${SDK_DIR:-$WORK_DIR/sdk/$SDK_RELEASE}
 JOBS=${JOBS:-$(nproc)}
 HOST=${HOST:-0}
+[[ $HOST == 0 || $HOST == 1 ]] || die "HOST must be 0 or 1, not $HOST"
 [[ $HOST == 1 || $(uname -m) == x86_64 ]] || die "this SDK requires an x86-64 host"
 TARGET=STM32MP135F_DK
 DIST=$REPO/dist
