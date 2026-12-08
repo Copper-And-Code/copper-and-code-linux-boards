@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem
+    url: https://github.com/Copper-And-Code/copper-and-code-linux-boards/blob/main/SECURITY.md
+    about: Report it in private by email, not in an issue.

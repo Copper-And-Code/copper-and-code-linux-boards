@@ -9,7 +9,7 @@ is the board's business:
 |---|---|---|
 | STM32MP157C-DK2 | Linux GPIO lines | the Cortex-M4 (`mpy_m4`) |
 | STM32MP135F-DK | Linux GPIO lines | Linux's drivers (`machine_kernel`: i2c-dev, spidev, ttys, PWM, IIO, a thread for `Timer`) |
-| STM32F769I-DISCO (a microcontroller, [mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards)) | MicroPython's own `machine` | MicroPython's own `machine` |
+| STM32F769I-DISCO (a microcontroller, [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards)) | MicroPython's own `machine` | MicroPython's own `machine` |
 
 Any other Linux board without a microcontroller gets the second kind with a description file and
 no code: see [machine on Linux's drivers](../../docs/machine-linux.md). The apps take the board's

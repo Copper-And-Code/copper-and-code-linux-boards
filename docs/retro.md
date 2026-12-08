@@ -72,6 +72,5 @@ The licenses of such cores are their own; respect them, and use only games you o
 
 ## Next
 
-- More cores, each measured the same way before it is listed: NES, Game Boy, Mega Drive, PC Engine,
-  Game Boy Advance, PlayStation.
+- More cores, each measured the same way before it is listed.
 - A real C64 joystick or a gamepad on the Arduino connector, read by the Cortex-M4.

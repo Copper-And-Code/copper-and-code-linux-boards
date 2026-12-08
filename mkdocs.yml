@@ -59,5 +59,7 @@ nav:
   - "machine on Linux's drivers": machine-linux.md
   - "Games: mpy-retro": retro.md
   - Phase 0 reconnaissance: ricognizione.md
+  - Decisions: decisions.md
   - Source on GitHub: https://github.com/Copper-And-Code/copper-and-code-linux-boards
   - Copper and Code Studio: https://copper-and-code.github.io/copper-and-code-studio/
+  - "Copper and Code, the whole project": https://copper-and-code.github.io/copper-and-code/

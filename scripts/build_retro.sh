@@ -61,7 +61,7 @@ for entry in "${CORES[@]}"; do
     done
     make -C "$src/$folder" platform="$platform" clean >/dev/null 2>&1 || true
     make -C "$src/$folder" platform="$platform" CC="$CC" CXX="$CXX" -j"$JOBS" >/dev/null
-    # Without the debugging symbols: FBNeo goes from 187 MB to 61.
+    # Without the debugging symbols: a core can shrink to a third of its size.
     "${CROSS_COMPILE}strip" --strip-unneeded -o "$OUT/cores/${name}_libretro.so" "$src/$folder/${name}_libretro.so"
 done
 

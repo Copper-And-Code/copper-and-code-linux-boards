@@ -147,18 +147,24 @@ explicitly with the cross-tool prefix.
 
 Reproducible builds use `scripts/build_mp135.sh`. It builds `mpy-cross` for the host before loading
 the SDK environment and pins MicroPython v1.29.0 and the LVGL binding omnipython-lvgl `a13f5c7`
-(release 9.5.54, LVGL 9.5), from the Copper-And-Code fork: the same commit as the MCU boards. Until
+(release 9.5.54 of PyDevices, LVGL 9.5), from the Copper-And-Code fork. The MCU boards and Copper and
+Code Studio moved on 2026-12-07 to `2e14f26` (tag `v9.6.3-cac.1`, LVGL 9.6: release 9.6.3 with one fix);
+this repository has not moved yet. Until
 December 2026 the build used its predecessors, lvgl-micropython `58d18ce` and lvgl-bindings
-`7740c2f`, which are no longer on GitHub. The validated commands in this development workspace are:
+`7740c2f`, which are no longer on GitHub. The validated commands, from the root of the clone, are:
 
 ```sh
-cd /opt/devel/lvgl/lvgl-mpy-linux
 scripts/build_mp135.sh minimal
 scripts/build_mp135.sh lvgl
 ```
 
 `WORK_DIR` defaults to `work/` inside this repository and can be set to another workspace; `SDK_DIR` defaults to the matching
 SDK directory below it. Outputs and SHA-256 files are written to `dist/`.
+
+`HOST=1 scripts/build_mp135.sh lvgl` builds the same variant, modules and pins with the PC's own
+compiler, into `dist/host/` (where `deploy.sh` does not look): a smoke test, not a binary for a board.
+The CI (`.github/workflows/build-host.yml`) runs it, starts the binary, imports LVGL and the modules
+and runs `tests/host/`; it does not cross-build for the boards, which needs the SDK.
 
 | Build | text | data | bss | Total |
 |---|---:|---:|---:|---:|
@@ -418,7 +424,7 @@ The exact package names, SDK names, switch settings and Linux/Windows commands a
 The Starter Package was extracted below:
 
 ```text
-/opt/devel/lvgl/lvgl-mpy-linux/work/starter-package/stm32mp1-openstlinux-6.6-yocto-scarthgap-mpu-v26.06.10/
+work/starter-package/stm32mp1-openstlinux-6.6-yocto-scarthgap-mpu-v26.06.10/
 ```
 
 ## Start-up and robustness
@@ -440,7 +446,7 @@ means changing the image (phase 9). Results: `docs/log/stm32mp135f-dk-phase7.txt
 ## Differences from the MCU boards
 
 What Copper and Code Studio, `mpremote` and an application see, compared with the MicroPython MCU boards
-of `mpy-lvgl-boards`:
+of `copper-and-code-mcu-boards`:
 
 | Topic | MCU boards | STM32MP135F-DK |
 |---|---|---|

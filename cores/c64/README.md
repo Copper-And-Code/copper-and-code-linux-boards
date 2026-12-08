@@ -5,7 +5,7 @@ VIC-II, SID 6581 and 8580, an emulated 1541 with its own 6502, and 8/16 KiB cart
 
 | File | What |
 |---|---|
-| `core/` | The emulator, unchanged, from the STM32H743 port (c64-stm32h7), which took it from the RP2350 port (c64-rp2350) at commit `dd5db0bbf2c5357ce4190035c636410b758b7fbc`; the STM32 port adds the dummy reads of indexed stores as real bus reads (Billiards) and `vicr_expand_native()` |
+| `core/` | The emulator, unchanged, from the STM32H743 port (c64-stm32h7), which took it from the RP2350 port (c64-rp2350) at commit `dd5db0bbf2c5357ce4190035c636410b758b7fbc` (projects of the same author, not published); the STM32 port adds the dummy reads of indexed stores as real bus reads and `vicr_expand_native()` |
 | `libretro.c` | The libretro wrapper: ROMs, games, keyboard, joystick, sound, fast disk loading |
 | `LICENSE` | MIT, for both |
 

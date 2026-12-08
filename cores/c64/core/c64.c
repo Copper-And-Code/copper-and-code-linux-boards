@@ -660,7 +660,7 @@ static inline void bus_write(uint16_t addr, uint8_t v, uint32_t cyc, uint32_t *u
 #define C6510_READ(addr) bus_read(addr, &cyc)
 #define C6510_WRITE(addr, v) do { TRACE_PC(pc); bus_write(addr, v, cyc, &until); } while (0)
 /* Dummy reads are real bus reads: indexed stores can acknowledge CIA ICR
- * at the uncorrected address. Omitting that read traps Billiards in IRQ. */
+ * at the uncorrected address. Omitting that read traps some programs in IRQ. */
 #define C6510_DUMMY(addr) ((void)bus_read((addr), &cyc))
 #include "cpu6510_impl.h"
 

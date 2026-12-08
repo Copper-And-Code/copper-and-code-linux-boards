@@ -5,7 +5,8 @@ system work as one.** Write the GUI in Python with LVGL, use `mpremote` as on an
 and let every button reach what Linux can do: files, network, audio, GPIO, and every program the
 board can run.
 
-Website: **https://copper-and-code.github.io/copper-and-code-linux-boards/**
+Website: **https://copper-and-code.github.io/copper-and-code-linux-boards/**. The whole project, Copper
+and Code: **https://copper-and-code.github.io/copper-and-code/**
 
 | | |
 |---|---|
@@ -45,11 +46,11 @@ slow work runs in the background.
 
 It is made for makers, so it keeps what makes microcontrollers easy:
 
-- **The workflow of a MicroPython board.** A REPL on USB serial and TCP that `mpremote` and LVGL
-  MPY Studio use as on any board (raw REPL, `cp`, `run`, `mount`), Ctrl-C, a soft reset in 0.2 s,
+- **The workflow of a MicroPython board.** A REPL on USB serial and TCP that `mpremote` and Copper
+  and Code Studio use as on any board (raw REPL, `cp`, `run`, `mount`), Ctrl-C, a soft reset in 0.2 s,
   safe mode on a button. No compositor, no cross-compiled C++, no image to rebuild for an app.
 - **The same app on MCU and Linux.** The `display_driver` interface is the one of the MCU boards of
-  [mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards): an app for an RP2350 or an
+  [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards): an app for an RP2350 or an
   ESP32 runs unchanged on a Linux board with a bigger screen, and can then grow into Linux.
 - **An appliance, not a desktop.** At power-on a shell on the display; a tap opens a menu of apps
   (weather, radio) and power off. The board becomes a device you build.
@@ -182,7 +183,7 @@ See [the STM32MP157C-DK2](docs/stm32mp157c-dk2.md).
 
 Honestly, today:
 
-- Two boards tested, both STM32MP1. The parts for other Linux boards are written but not tried on one yet.
+- Two boards, both STM32MP1: the STM32MP135F-DK tested, the STM32MP157C-DK2 working. The parts for other Linux boards are written but not tried on one yet.
 - Start-up takes about 33 s on the stock OpenSTLinux image (a smaller image is planned).
 - `machine` has `Pin`, `I2C`, `ADC`, `PWM`, `SPI`, `UART` and `Timer`; not yet `WDT` and `Pin.irq`: see what's next above. Without an MCU, timing is Linux's.
 - No vsync: fast full-screen animations can tear.
