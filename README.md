@@ -211,3 +211,5 @@ mkdocs gh-deploy      # publish on the gh-pages branch
 
 MIT, see [LICENSE](LICENSE). The font of `examples/shell-linux` is under the SIL Open Font License
 ([OFL.txt](examples/shell-linux/OFL.txt)).
+The kernel patch `scripts/kmods/hid-nintendo-simple-reports.patch` changes Linux code and is under
+GPL-2.0, like the file it changes.
