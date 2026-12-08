@@ -146,12 +146,13 @@ environment does not export `SIZE`; the build script therefore sets `SIZE`, `STR
 explicitly with the cross-tool prefix.
 
 Reproducible builds use `scripts/build_mp135.sh`. It builds `mpy-cross` for the host before loading
-the SDK environment and pins MicroPython v1.29.0 and the LVGL binding omnipython-lvgl `a13f5c7`
-(release 9.5.54 of PyDevices, LVGL 9.5), from the Copper-And-Code fork. The MCU boards and Copper and
-Code Studio moved on 2026-12-07 to `2e14f26` (tag `v9.6.3-cac.1`, LVGL 9.6: release 9.6.3 with one fix);
-this repository has not moved yet. Until
-December 2026 the build used its predecessors, lvgl-micropython `58d18ce` and lvgl-bindings
-`7740c2f`, which are no longer on GitHub. The validated commands, from the root of the clone, are:
+the SDK environment and pins MicroPython v1.29.0 and the LVGL binding omnipython-lvgl `2e14f26`
+(tag `v9.6.3-cac.1`, LVGL 9.6: PyDevices' release 9.6.3 with one fix, a constructor that gets NULL
+from LVGL raises `RuntimeError`), from the Copper-And-Code fork: the same commit as the MCU boards
+and Copper and Code Studio. From 2026-12-07 to this change it was `a13f5c7` (release 9.5.54, LVGL
+9.5). Until December 2026 the build used its predecessors, lvgl-micropython `58d18ce` and
+lvgl-bindings `7740c2f`, which are no longer on GitHub. The validated commands, from the root of the clone,
+are:
 
 ```sh
 scripts/build_mp135.sh minimal

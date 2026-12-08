@@ -1,0 +1,27 @@
+STM32MP135F-DK and STM32MP157C-DK2: the LVGL binding moved to LVGL 9.6 (2026-12-08)
+
+Why: the MCU boards and Copper and Code Studio moved on 2026-12-07 to omnipython-lvgl 2e14f26 (tag
+v9.6.3-cac.1 of the Copper-And-Code fork: PyDevices' release 9.6.3 with one fix, a constructor that
+gets NULL from LVGL raises RuntimeError). scripts/build_mp135.sh pinned a13f5c7 (9.5.54, LVGL 9.5);
+it now pins 2e14f26, lvgl submodule d8a4e1d. The board profiles of studio-board/ ask for LVGL 9.6.0
+(revision 2).
+
+lv_conf.h of 2e14f26 against a13f5c7: the same widgets and fonts; still RGB565
+(LV_COLOR_FORMAT_DEFAULT replaces LV_COLOR_DEPTH); LV_USE_ASSERT and LV_USE_CHECK_ARG on, failures
+raise RuntimeError.
+
+Build: with the SDK, from a clean build directory, exit 0. Binary 1 334 856 bytes, sha256
+c30c3dc97bc6aaa3... The first build, from the uncommitted tree, and the rebuild from the branch
+(v0.1-53-gfd1d0ea) give the same bytes.
+For x86-64 with the same pins: LVGL 9.6.0; lv.obj() before lv.init() raises "LVGL is not
+initialised", and with no display "LVGL could not create the object: is there a display?";
+tests/host/test_touch_evdev.py passes.
+
+On the boards, by the owner, this binary installed with scripts/deploy.sh (MPY_SSH_ALIAS for the
+DK2). Reported result: everything works on both boards.
+- STM32MP135F-DK: the shell at power-on, the menu, apps and back; tests/hil/test_repl.sh;
+  t11 display, t15 touch, t16 blit bounds, t14 shell, t17 Pin, t19 LED, t22 machine kernel;
+  tests/hil/test_keyboard.sh with a USB keyboard.
+- STM32MP157C-DK2: the same, with MPY_DISPLAY_ROTATION=90 at 800x480; tests/hil/test_repl.sh,
+  tests/hil/test_m4.sh, tests/hil/test_retro.sh.
+- Copper and Code Studio: the two profiles imported again; it connects to the boards on LVGL 9.6.0.

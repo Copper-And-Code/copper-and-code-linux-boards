@@ -139,7 +139,7 @@ board then needs a unix variant in `boards/unix/` built with its toolchain, and 
         └──────────────┬──────────────┘
                  mpy-repl-hub            one REPL for both, Ctrl-C as a signal, systemd watchdog
                        │ pseudo-terminal
-     MicroPython unix port + LVGL 9.5    REPL like the MCU ports, soft reset by execve
+     MicroPython unix port + LVGL 9.6    REPL like the MCU ports, soft reset by execve
        ├── display_driver ── linuxfb ──── DRM panel
        │                  └─ touch_evdev ─ touchscreen
        ├── machine.Pin ─────────────────── GPIO character device
