@@ -14,7 +14,7 @@ gadget CDC-ACM port or TCP over USB networking.
 Install the matching OpenSTLinux Developer Package SDK, then run:
 
 ```sh
-cd /opt/devel/lvgl/lvgl-mpy-linux
+cd copper-and-code-linux-boards
 scripts/build_mp135.sh lvgl
 scripts/build_mp135_usb.sh
 REV=$(git describe --always --dirty)

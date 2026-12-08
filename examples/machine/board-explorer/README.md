@@ -39,7 +39,7 @@ board with made-up values, `project-800x480.json` the STM32MP157C-DK2.
 ## On a microcontroller board: the STM32F769I-DISCO
 
 The same app runs on the STM32F769I-DISCO with its 800×480 MB1166 display, a microcontroller board
-from [mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards): there `machine` is
+from [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards): there `machine` is
 MicroPython's own, and the board's description (`mpy_board`, frozen in its firmware) gives the
 Arduino connector. Import the board into Copper and Code Studio from `studio-board.json` in that board's
 folder, open `project-800x480.json`, pick the board and run.

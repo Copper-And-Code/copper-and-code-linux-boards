@@ -1,0 +1,45 @@
+# Build-only CI: a smoke test on x86-64, no board, no release.
+#
+# It builds, with the runner's own gcc (HOST=1 scripts/build_mp135.sh lvgl), the same MicroPython
+# variant, C modules and pins (MicroPython, omnipython-lvgl) as the boards' firmware, the REPL hub
+# and the screenshot tool, then starts the binary, imports LVGL and the modules, and runs the host
+# tests.
+#
+# What it does not cover: the cross-build for the boards' Cortex-A7, which needs ST's OpenSTLinux
+# SDK, not fetched here; the Cortex-M4 firmware, the device trees, the kernel modules and the
+# games' cores; and anything that needs a board (tests/hil/).
+name: build host
+
+on:
+  push:
+    paths: [boards/**, modules/**, python/**, tools/**, tests/host/**, scripts/build_mp135.sh, .github/workflows/build-host.yml]
+  pull_request:
+    paths: [boards/**, modules/**, python/**, tools/**, tests/host/**, scripts/build_mp135.sh, .github/workflows/build-host.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libffi-dev libdrm-dev zlib1g-dev pkg-config
+
+      - name: Build
+        run: HOST=1 scripts/build_mp135.sh lvgl
+
+      - name: Smoke test
+        run: |
+          bin=$(ls dist/host/micropython-host-lvgl-* | grep -v '\.sha256$')
+          "$bin" -c "import lvgl as lv, linuxfb, mpy_board; print('LVGL', lv.version_major(), lv.version_minor())"
+          python3 tests/host/test_touch_evdev.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: host-smoke
+          path: dist/host/
+          if-no-files-found: error

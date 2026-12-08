@@ -8,6 +8,8 @@
 #   WORK_DIR  source checkouts and SDK (default: work/ in this repo)
 #   SDK_DIR   installed OpenSTLinux SDK (default: $WORK_DIR/sdk/openstlinux-<release>)
 #   JOBS      parallel jobs (default: nproc)
+#   HOST=1    build for this PC with its own compiler instead of the SDK: a smoke test of the same
+#             variant, modules and pins (the CI's), not a binary for a board
 set -euo pipefail
 
 MPY_URL=https://github.com/micropython/micropython.git
@@ -32,7 +34,12 @@ VARIANT_DIR=$REPO/boards/unix/STM32MP135F_DK
 WORK_DIR=$(mkdir -p "${WORK_DIR:-$REPO/work}" && cd "${WORK_DIR:-$REPO/work}" && pwd)
 SDK_DIR=${SDK_DIR:-$WORK_DIR/sdk/$SDK_RELEASE}
 JOBS=${JOBS:-$(nproc)}
-[[ $(uname -m) == x86_64 ]] || die "this SDK requires an x86-64 host"
+HOST=${HOST:-0}
+[[ $HOST == 1 || $(uname -m) == x86_64 ]] || die "this SDK requires an x86-64 host"
+TARGET=STM32MP135F_DK
+DIST=$REPO/dist
+# dist/host/, out of the way of deploy.sh, which installs the newest files of dist/
+[[ $HOST == 0 ]] || { TARGET=host; DIST=$REPO/dist/host; }
 
 checkout() {
     local url=$1 ref=$2 sha=$3 dir=$4 head
@@ -57,7 +64,7 @@ make -C "$MPY/mpy-cross" -j"$JOBS"
 
 MAKE_ARGS=(
     VARIANT_DIR="$VARIANT_DIR"
-    BUILD="build-STM32MP135F_DK-$MODE"
+    BUILD="build-$TARGET-$MODE"
     MICROPY_MANIFEST_BOARDS_DIR="$REPO"
 )
 if [[ $MODE == minimal ]]; then
@@ -71,14 +78,22 @@ else
     MAKE_ARGS+=(MICROPY_MANIFEST_LVMP_DIR="$OPL_DIR/ports/micropython")
 fi
 
-log "OpenSTLinux SDK"
-ENV_SETUP=$SDK_DIR/environment-setup-cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi
-[[ -f $ENV_SETUP ]] || die "no SDK environment in $SDK_DIR; install the Developer Package SDK"
-SDK_DIR=$(cd "$SDK_DIR" && pwd)
-# shellcheck disable=SC1091
-source "$SDK_DIR/environment-setup-cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi"
-[[ $OECORE_SDK_VERSION == "$SDK_VERSION" ]] || die "unexpected SDK $OECORE_SDK_VERSION"
-[[ $CROSS_COMPILE == arm-ostl-linux-gnueabi- ]] || die "unexpected cross prefix $CROSS_COMPILE"
+if [[ $HOST == 1 ]]; then
+    log "host compiler (HOST=1)"
+    CC=${CC:-cc}
+    CFLAGS=${CFLAGS:-} LDFLAGS=${LDFLAGS:-}
+    CROSS_COMPILE=
+    SDKTARGETSYSROOT=
+else
+    log "OpenSTLinux SDK"
+    ENV_SETUP=$SDK_DIR/environment-setup-cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi
+    [[ -f $ENV_SETUP ]] || die "no SDK environment in $SDK_DIR; install the Developer Package SDK"
+    SDK_DIR=$(cd "$SDK_DIR" && pwd)
+    # shellcheck disable=SC1091
+    source "$SDK_DIR/environment-setup-cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi"
+    [[ $OECORE_SDK_VERSION == "$SDK_VERSION" ]] || die "unexpected SDK $OECORE_SDK_VERSION"
+    [[ $CROSS_COMPILE == arm-ostl-linux-gnueabi- ]] || die "unexpected cross prefix $CROSS_COMPILE"
+fi
 MAKE_ARGS+=(
     CC="$CC"
     CROSS_COMPILE="$CROSS_COMPILE"
@@ -89,31 +104,31 @@ MAKE_ARGS+=(
 
 log "MicroPython $MODE"
 make -C "$MPY/ports/unix" "${MAKE_ARGS[@]}" -j"$JOBS"
-BINARY=$MPY/ports/unix/build-STM32MP135F_DK-$MODE/micropython
+BINARY=$MPY/ports/unix/build-$TARGET-$MODE/micropython
 file "$BINARY"
 ${CROSS_COMPILE}size "$BINARY"
 ${CROSS_COMPILE}readelf -d "$BINARY"
 
 REV=$(git -C "$REPO" describe --always --dirty 2>/dev/null || echo unknown)
-OUT=micropython-STM32MP135F_DK-$MODE-$REV
-mkdir -p "$REPO/dist"
-cp "$BINARY" "$REPO/dist/$OUT"
-(cd "$REPO/dist" && sha256sum "$OUT" > "$OUT.sha256")
+OUT=micropython-$TARGET-$MODE-$REV
+mkdir -p "$DIST"
+cp "$BINARY" "$DIST/$OUT"
+(cd "$DIST" && sha256sum "$OUT" > "$OUT.sha256")
 
 log "REPL hub"
 HUB=mpy-repl-hub-$REV
 # shellcheck disable=SC2086
-$CC $CFLAGS -Wall -Wextra -Werror -o "$REPO/dist/$HUB" "$REPO/tools/mpy-repl-hub/mpy-repl-hub.c" \
+$CC $CFLAGS -Wall -Wextra -Werror -o "$DIST/$HUB" "$REPO/tools/mpy-repl-hub/mpy-repl-hub.c" \
     "$REPO/tools/mpy-repl-hub/keyboard.c" $LDFLAGS
-(cd "$REPO/dist" && sha256sum "$HUB" > "$HUB.sha256")
+(cd "$DIST" && sha256sum "$HUB" > "$HUB.sha256")
 
 log "screenshot tool"
 SHOT=mpy-screenshot-$REV
 # shellcheck disable=SC2086
-$CC $CFLAGS -Wall -Wextra -Werror -I"$SDKTARGETSYSROOT/usr/include/libdrm" -o "$REPO/dist/$SHOT" \
+$CC $CFLAGS -Wall -Wextra -Werror -I"$SDKTARGETSYSROOT/usr/include/libdrm" -o "$DIST/$SHOT" \
     "$REPO/tools/mpy-screenshot/mpy-screenshot.c" $LDFLAGS -ldrm -lz
-(cd "$REPO/dist" && sha256sum "$SHOT" > "$SHOT.sha256")
+(cd "$DIST" && sha256sum "$SHOT" > "$SHOT.sha256")
 log "done"
-echo "$REPO/dist/$OUT"
-echo "$REPO/dist/$HUB"
-echo "$REPO/dist/$SHOT"
+echo "$DIST/$OUT"
+echo "$DIST/$HUB"
+echo "$DIST/$SHOT"

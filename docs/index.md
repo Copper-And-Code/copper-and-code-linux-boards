@@ -29,9 +29,10 @@ through its MCP tools: an AI assistant designed the screens, wrote the code, tri
 Studio's simulator and ran it on the board.
 
 > **Status: [mp135-v0.1](https://github.com/Copper-And-Code/copper-and-code-linux-boards/releases/tag/mp135-v0.1).**
-> One board tested, the STM32MP135F-DK. A personal, experimental project for makers, not affiliated
-> with, sponsored or endorsed by any of the manufacturers of the boards and chips it uses; their
-> names only identify the hardware.
+> Two boards tested, the STM32MP135F-DK and the STM32MP157C-DK2 (the release only on the first;
+> [logs](https://github.com/Copper-And-Code/copper-and-code-linux-boards/tree/main/docs/log)).
+> A personal, experimental project for makers, not affiliated with, sponsored or endorsed by any of
+> the manufacturers of the boards and chips it uses; their names only identify the hardware.
 
 
 ## Why: the GUI and the operating system, together
@@ -58,11 +59,11 @@ slow work runs in the background.
 
 It is made for makers, so it keeps what makes microcontrollers easy:
 
-- **The workflow of a MicroPython board.** A REPL on USB serial and TCP that `mpremote` and LVGL
-  MPY Studio use as on any board (raw REPL, `cp`, `run`, `mount`), Ctrl-C, a soft reset in 0.2 s,
+- **The workflow of a MicroPython board.** A REPL on USB serial and TCP that `mpremote` and Copper
+  and Code Studio use as on any board (raw REPL, `cp`, `run`, `mount`), Ctrl-C, a soft reset in 0.2 s,
   safe mode on a button. No compositor, no cross-compiled C++, no image to rebuild for an app.
 - **The same app on MCU and Linux.** The `display_driver` interface is the one of the MCU boards of
-  [mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards): an app for an RP2350 or an
+  [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards): an app for an RP2350 or an
   ESP32 runs unchanged on a Linux board with a bigger screen, and can then grow into Linux.
 - **An appliance, not a desktop.** At power-on a shell on the display; a tap opens a menu of apps
   (weather, radio) and power off. The board becomes a device you build.
@@ -166,4 +167,5 @@ Honestly, today:
 - The TCP REPL has no password: it listens only on the USB network.
 
 MicroPython, LVGL and the LVGL binding of PyDevices,
-[omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl), do the hard work. MIT license.
+[omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) (built from the
+[Copper-And-Code fork](https://github.com/Copper-And-Code/omnipython-lvgl)), do the hard work. MIT license.
