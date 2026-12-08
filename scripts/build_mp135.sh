@@ -16,11 +16,11 @@ MPY_URL=https://github.com/micropython/micropython.git
 MPY_REF=v1.29.0
 MPY_SHA=0fd6c573ea815774668bbb16b8e197c8822368b2
 # The LVGL binding: omnipython-lvgl (PyDevices), the successor of lvgl-micropython and
-# lvgl-bindings, from the Copper-And-Code fork. a13f5c7 is release 9.5.54 (LVGL 9.5, lvgl
-# 85aa60d). The MCU boards (copper-and-code-mcu-boards) moved to 2e14f26 (v9.6.3-cac.1, LVGL 9.6)
-# on 2026-12-07; this repository has not moved yet.
+# lvgl-bindings, from the Copper-And-Code fork. 2e14f26 is tag v9.6.3-cac.1 on the fork's branch
+# cac/9.6.3 (LVGL 9.6): PyDevices' release 9.6.3 with one fix, a constructor that gets NULL from
+# LVGL raises RuntimeError. The MCU boards (copper-and-code-mcu-boards) build the same commit.
 OPL_URL=https://github.com/Copper-And-Code/omnipython-lvgl.git
-OPL_SHA=a13f5c75e25b8ba5133d7bf6b7a5b09971e3f5dc
+OPL_SHA=2e14f26b860c3f8660f2924a470fd683816837a5
 SDK_RELEASE=openstlinux-6.6-yocto-scarthgap-mpu-v26.06.10
 SDK_VERSION=5.0.17-$SDK_RELEASE
 

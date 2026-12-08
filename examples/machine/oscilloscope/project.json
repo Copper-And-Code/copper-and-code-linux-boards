@@ -411,12 +411,12 @@
   "board": {
     "schemaVersion": 1,
     "id": "stm32mp157c_dk2_800x480",
-    "revision": 1,
+    "revision": 2,
     "name": "STM32MP157C-DK2 (800×480)",
     "adapter": "stm32mp157_linux",
     "firmware": {
       "microPython": "1.29.0",
-      "lvgl": "9.5.0",
+      "lvgl": "9.6.0",
       "modules": [
         "lvgl",
         "display_driver"
