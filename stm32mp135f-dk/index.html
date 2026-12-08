@@ -707,6 +707,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://github.com/Copper-And-Code/copper-and-code-linux-boards" class="md-nav__link">
         
   
@@ -742,6 +769,33 @@
     
   
     Copper and Code Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://copper-and-code.github.io/copper-and-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copper and Code, the whole project
   
 
     
@@ -1210,15 +1264,20 @@ environment does not export <code>SIZE</code>; the build script therefore sets <
 explicitly with the cross-tool prefix.</p>
 <p>Reproducible builds use <code>scripts/build_mp135.sh</code>. It builds <code>mpy-cross</code> for the host before loading
 the SDK environment and pins MicroPython v1.29.0 and the LVGL binding omnipython-lvgl <code>a13f5c7</code>
-(release 9.5.54, LVGL 9.5), from the Copper-And-Code fork: the same commit as the MCU boards. Until
+(release 9.5.54 of PyDevices, LVGL 9.5), from the Copper-And-Code fork. The MCU boards and Copper and
+Code Studio moved on 2026-12-07 to <code>2e14f26</code> (tag <code>v9.6.3-cac.1</code>, LVGL 9.6: release 9.6.3 with one fix);
+this repository has not moved yet. Until
 December 2026 the build used its predecessors, lvgl-micropython <code>58d18ce</code> and lvgl-bindings
-<code>7740c2f</code>, which are no longer on GitHub. The validated commands in this development workspace are:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/devel/lvgl/lvgl-mpy-linux
-scripts/build_mp135.sh<span class="w"> </span>minimal
+<code>7740c2f</code>, which are no longer on GitHub. The validated commands, from the root of the clone, are:</p>
+<div class="highlight"><pre><span></span><code>scripts/build_mp135.sh<span class="w"> </span>minimal
 scripts/build_mp135.sh<span class="w"> </span>lvgl
 </code></pre></div>
 <p><code>WORK_DIR</code> defaults to <code>work/</code> inside this repository and can be set to another workspace; <code>SDK_DIR</code> defaults to the matching
 SDK directory below it. Outputs and SHA-256 files are written to <code>dist/</code>.</p>
+<p><code>HOST=1 scripts/build_mp135.sh lvgl</code> builds the same variant, modules and pins with the PC's own
+compiler, into <code>dist/host/</code> (where <code>deploy.sh</code> does not look): a smoke test, not a binary for a board.
+The CI (<code>.github/workflows/build-host.yml</code>) runs it, starts the binary, imports LVGL and the modules
+and runs <code>tests/host/</code>; it does not cross-build for the boards, which needs the SDK.</p>
 <table>
 <thead>
 <tr>
@@ -1557,7 +1616,7 @@ with the expansion connector's peripherals turned on by <code>linux/stm32mp135f-
 <div class="highlight"><pre><span></span><code>&lt;STM32CubeProgrammer install directory&gt;/bin/STM32_Programmer_CLI
 </code></pre></div>
 <p>The Starter Package was extracted below:</p>
-<div class="highlight"><pre><span></span><code>/opt/devel/lvgl/lvgl-mpy-linux/work/starter-package/stm32mp1-openstlinux-6.6-yocto-scarthgap-mpu-v26.06.10/
+<div class="highlight"><pre><span></span><code>work/starter-package/stm32mp1-openstlinux-6.6-yocto-scarthgap-mpu-v26.06.10/
 </code></pre></div>
 <h2 id="start-up-and-robustness">Start-up and robustness<a class="headerlink" href="#start-up-and-robustness" title="Permanent link">&para;</a></h2>
 <p>The launcher (<code>linux/mpy_launcher.py</code>) checks B1 for safe mode, then, when there is no <code>main.py</code> or
@@ -1573,7 +1632,7 @@ starts. Most of that time passes before <code>sysinit.target</code> (udev, micro
 means changing the image (phase 9). Results: <code>docs/log/stm32mp135f-dk-phase7.txt</code>.</p>
 <h2 id="differences-from-the-mcu-boards">Differences from the MCU boards<a class="headerlink" href="#differences-from-the-mcu-boards" title="Permanent link">&para;</a></h2>
 <p>What Copper and Code Studio, <code>mpremote</code> and an application see, compared with the MicroPython MCU boards
-of <code>mpy-lvgl-boards</code>:</p>
+of <code>copper-and-code-mcu-boards</code>:</p>
 <table>
 <thead>
 <tr>

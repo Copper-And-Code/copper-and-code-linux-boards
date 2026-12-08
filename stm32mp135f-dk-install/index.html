@@ -613,6 +613,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://github.com/Copper-And-Code/copper-and-code-linux-boards" class="md-nav__link">
         
   
@@ -648,6 +675,33 @@
     
   
     Copper and Code Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://copper-and-code.github.io/copper-and-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copper and Code, the whole project
   
 
     
@@ -800,9 +854,8 @@ release.</p>
 <p>The ST-LINK virtual COM port remains the Linux console. The MicroPython REPL uses the separate USB-C
 gadget CDC-ACM port or TCP over USB networking.</p>
 <h2 id="build-on-the-development-host">Build on the development host<a class="headerlink" href="#build-on-the-development-host" title="Permanent link">&para;</a></h2>
-<p>Install the matching OpenSTLinux Developer Package SDK, then run:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/devel/lvgl/lvgl-mpy-linux
-scripts/build_mp135.sh<span class="w"> </span>lvgl
+<p>Install the matching OpenSTLinux Developer Package SDK, then run, from the root of the clone:</p>
+<div class="highlight"><pre><span></span><code>scripts/build_mp135.sh<span class="w"> </span>lvgl
 scripts/build_mp135_usb.sh
 <span class="nv">REV</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>describe<span class="w"> </span>--always<span class="w"> </span>--dirty<span class="k">)</span>
 </code></pre></div>

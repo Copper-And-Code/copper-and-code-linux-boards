@@ -622,6 +622,33 @@
   
   
     <li class="md-nav__item">
+      <a href="decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="https://github.com/Copper-And-Code/copper-and-code-linux-boards" class="md-nav__link">
         
   
@@ -657,6 +684,33 @@
     
   
     Copper and Code Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://copper-and-code.github.io/copper-and-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copper and Code, the whole project
   
 
     
@@ -839,9 +893,10 @@ through its MCP tools: an AI assistant designed the screens, wrote the code, tri
 Studio's simulator and ran it on the board.</p>
 <blockquote>
 <p><strong>Status: <a href="https://github.com/Copper-And-Code/copper-and-code-linux-boards/releases/tag/mp135-v0.1">mp135-v0.1</a>.</strong>
-One board tested, the STM32MP135F-DK. A personal, experimental project for makers, not affiliated
-with, sponsored or endorsed by any of the manufacturers of the boards and chips it uses; their
-names only identify the hardware.</p>
+Two boards: the STM32MP135F-DK tested, the STM32MP157C-DK2 working (see the table below; the
+release only on the first; <a href="https://github.com/Copper-And-Code/copper-and-code-linux-boards/tree/main/docs/log">logs</a>).
+A personal, experimental project for makers, not affiliated with, sponsored or endorsed by any of
+the manufacturers of the boards and chips it uses; their names only identify the hardware.</p>
 </blockquote>
 <h2 id="why-the-gui-and-the-operating-system-together">Why: the GUI and the operating system, together<a class="headerlink" href="#why-the-gui-and-the-operating-system-together" title="Permanent link">&para;</a></h2>
 <p>On a Linux board the graphical app and the system usually live apart. On one side a GUI toolkit
@@ -888,11 +943,11 @@ of a song, the state of the network, the output of a command) without ever freez
 slow work runs in the background.</p>
 <p>It is made for makers, so it keeps what makes microcontrollers easy:</p>
 <ul>
-<li><strong>The workflow of a MicroPython board.</strong> A REPL on USB serial and TCP that <code>mpremote</code> and LVGL
-  MPY Studio use as on any board (raw REPL, <code>cp</code>, <code>run</code>, <code>mount</code>), Ctrl-C, a soft reset in 0.2 s,
+<li><strong>The workflow of a MicroPython board.</strong> A REPL on USB serial and TCP that <code>mpremote</code> and Copper
+  and Code Studio use as on any board (raw REPL, <code>cp</code>, <code>run</code>, <code>mount</code>), Ctrl-C, a soft reset in 0.2 s,
   safe mode on a button. No compositor, no cross-compiled C++, no image to rebuild for an app.</li>
 <li><strong>The same app on MCU and Linux.</strong> The <code>display_driver</code> interface is the one of the MCU boards of
-  <a href="https://github.com/Copper-And-Code/mpy-lvgl-boards">mpy-lvgl-boards</a>: an app for an RP2350 or an
+  <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards">copper-and-code-mcu-boards</a>: an app for an RP2350 or an
   ESP32 runs unchanged on a Linux board with a bigger screen, and can then grow into Linux.</li>
 <li><strong>An appliance, not a desktop.</strong> At power-on a shell on the display; a tap opens a menu of apps
   (weather, radio) and power off. The board becomes a device you build.</li>
@@ -979,14 +1034,15 @@ See <a href="stm32mp157c-dk2/">the STM32MP157C-DK2</a>.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <p>Honestly, today:</p>
 <ul>
-<li>Two boards tested, both STM32MP1. The parts for other Linux boards are written but not tried on one yet.</li>
+<li>Two boards, both STM32MP1: the STM32MP135F-DK tested, the STM32MP157C-DK2 working. The parts for other Linux boards are written but not tried on one yet.</li>
 <li>Start-up takes about 33 s on the stock OpenSTLinux image.</li>
 <li><code>machine</code> has <code>Pin</code>, and <code>I2C</code>, <code>ADC</code>, <code>PWM</code>, <code>SPI</code>, <code>UART</code> and <code>Timer</code> on the STM32MP157C-DK2, for now: see what's next above.</li>
 <li>No vsync: fast full-screen animations can tear.</li>
 <li>The TCP REPL has no password: it listens only on the USB network.</li>
 </ul>
 <p>MicroPython, LVGL and the LVGL binding of PyDevices,
-<a href="https://github.com/PyDevices/omnipython-lvgl">omnipython-lvgl</a>, do the hard work. MIT license.</p>
+<a href="https://github.com/PyDevices/omnipython-lvgl">omnipython-lvgl</a> (built from the
+<a href="https://github.com/Copper-And-Code/omnipython-lvgl">Copper-And-Code fork</a>), do the hard work. MIT license.</p>
 
 
 
