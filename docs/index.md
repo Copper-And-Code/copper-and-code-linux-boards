@@ -31,8 +31,10 @@ Studio's simulator and ran it on the board.
 > **Status: [mp135-v0.1](https://github.com/Copper-And-Code/copper-and-code-linux-boards/releases/tag/mp135-v0.1).**
 > Two boards: the STM32MP135F-DK tested, the STM32MP157C-DK2 working (see the table below; the
 > release only on the first; [logs](https://github.com/Copper-And-Code/copper-and-code-linux-boards/tree/main/docs/log)).
-> A personal, experimental project for makers, not affiliated with, sponsored or endorsed by any of
-> the manufacturers of the boards and chips it uses; their names only identify the hardware.
+> A personal, experimental project for makers. Its author works at STMicroelectronics,
+> which makes the boards used here; the project is not part of that work and uses
+> public documentation only. It is not sponsored or endorsed by ST or by any other
+> manufacturer of the boards and chips it uses; their names only identify the hardware.
 
 
 ## Why: the GUI and the operating system, together

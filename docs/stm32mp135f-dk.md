@@ -1,7 +1,8 @@
 # STM32MP135F-DK MicroPython/LVGL target
 
-This is a personal project by Nunzio Raciti and is not affiliated with or endorsed by
-STMicroelectronics.
+This is a personal project by Nunzio Raciti, who works at STMicroelectronics. It is not part of
+that work, uses public documentation only, and is not sponsored or endorsed by ST or by any other
+manufacturer.
 
 Target: STM32MP135F-DK, MB1635, running MicroPython with LVGL and controlled by
 Copper and Code Studio. The ST-LINK virtual COM port remains the Linux console and is never reused as

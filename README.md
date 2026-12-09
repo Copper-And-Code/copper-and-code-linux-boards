@@ -19,8 +19,10 @@ All these examples were built with [Copper and Code Studio](https://github.com/C
 through its MCP tools: an AI assistant designed the screens, wrote the code, tried it in the
 Studio's simulator and ran it on the board.
 
-> A personal, experimental project for makers. It is not affiliated with, sponsored or endorsed by
-> any of the manufacturers of the boards and chips it uses; their names only identify the hardware.
+> A personal, experimental project for makers. Its author works at STMicroelectronics,
+> which makes the boards used here; the project is not part of that work and uses
+> public documentation only. It is not sponsored or endorsed by ST or by any other
+> manufacturer of the boards and chips it uses; their names only identify the hardware.
 
 ## Why: the GUI and the operating system, together
 
