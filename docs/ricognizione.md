@@ -6,7 +6,8 @@ Scope: the no-hardware reconnaissance defined by the project plan. No board was 
 contacted. No upstream source was modified.
 
 This is a personal project by Nunzio Raciti, who works at STMicroelectronics. It is not part of
-that work, uses public documentation only, and is not sponsored or endorsed by ST.
+that work, uses public documentation only, and is not sponsored or endorsed by ST or by any other
+manufacturer.
 
 ## 1. Outcome and decisions still required
 
