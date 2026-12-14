@@ -23,6 +23,9 @@ Studio's simulator and ran it on the board.
 > which makes the boards used here; the project is not part of that work and uses
 > public documentation only. It is not sponsored or endorsed by ST or by any other
 > manufacturer of the boards and chips it uses; their names only identify the hardware.
+>
+> It is not affiliated with or endorsed by MicroPython, LVGL or PyDevices, whose
+> names belong to their owners.
 
 ## Why: the GUI and the operating system, together
 
