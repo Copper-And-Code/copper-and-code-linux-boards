@@ -54,6 +54,7 @@ nav:
   - Getting started: stm32mp135f-dk-install.md
   - Examples: examples.md
   - The STM32MP135F-DK: stm32mp135f-dk.md
+  - MCU boards and Linux boards: mcu-and-linux.md
   - The display_driver contract: display-driver.md
   - The STM32MP157C-DK2 and its Cortex-M4: stm32mp157c-dk2.md
   - "machine on Linux's drivers": machine-linux.md
