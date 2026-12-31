@@ -14,8 +14,8 @@ their READMEs, with the logs.
 ## What they share
 
 - **MicroPython v1.29.0 and LVGL 9.6.** Built on
-  [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl), from the Copper-And-Code fork at
-  the same commit, tag `v9.6.3-cac.1`, on both.
+  [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl), at the same commit on both, the
+  release v9.6.4 (the MCU boards' images up to v0.1.19 have our fork of 9.6.3, with the same LVGL).
 - **The same `display_driver`.** `import display_driver` is all an application needs; the names
   (`WIDTH`, `HEIGHT`, `start()`, `stop()`, `running()`, ...) and what a Ctrl-C does are the same
   ([the contract](display-driver.md)). An app written for an MCU board runs unchanged on a Linux

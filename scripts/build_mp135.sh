@@ -16,11 +16,10 @@ MPY_URL=https://github.com/micropython/micropython.git
 MPY_REF=v1.29.0
 MPY_SHA=0fd6c573ea815774668bbb16b8e197c8822368b2
 # The LVGL binding: omnipython-lvgl (PyDevices), the successor of lvgl-micropython and
-# lvgl-bindings, from the Copper-And-Code fork. 2e14f26 is tag v9.6.3-cac.1 on the fork's branch
-# cac/9.6.3 (LVGL 9.6): PyDevices' release 9.6.3 with one fix, a constructor that gets NULL from
-# LVGL raises RuntimeError. The MCU boards (copper-and-code-mcu-boards) build the same commit.
-OPL_URL=https://github.com/Copper-And-Code/omnipython-lvgl.git
-OPL_SHA=2e14f26b860c3f8660f2924a470fd683816837a5
+# lvgl-bindings, at its release v9.6.4 (LVGL 9.6). The MCU boards (copper-and-code-mcu-boards)
+# build the same commit.
+OPL_URL=https://github.com/PyDevices/omnipython-lvgl.git
+OPL_SHA=4e54885ecf36e2f57c8dfd17ad0c477841842aff
 SDK_RELEASE=openstlinux-6.6-yocto-scarthgap-mpu-v26.06.10
 SDK_VERSION=5.0.17-$SDK_RELEASE
 
@@ -49,6 +48,7 @@ checkout() {
         git init -q "$dir"
         git -C "$dir" remote add origin "$url"
     fi
+    git -C "$dir" remote set-url origin "$url"  # an older work/ may name another one
     if ! git -C "$dir" cat-file -e "$sha^{commit}" 2>/dev/null; then
         git -C "$dir" fetch -q --depth 1 origin "$ref"
     fi

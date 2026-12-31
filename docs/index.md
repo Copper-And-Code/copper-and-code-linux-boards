@@ -166,11 +166,14 @@ See [the STM32MP157C-DK2](stm32mp157c-dk2.md).
 Honestly, today:
 
 - Two boards, both STM32MP1: the STM32MP135F-DK tested, the STM32MP157C-DK2 working. The parts for other Linux boards are written but not tried on one yet.
+- Since 2026-12-31 the build has omnipython-lvgl 9.6.4, tried on a PC and not yet on the boards. The last code tried on both is [796b766](https://github.com/Copper-And-Code/copper-and-code-linux-boards/commit/796b766).
 - Start-up takes about 33 s on the stock OpenSTLinux image.
 - `machine` has `Pin`, and `I2C`, `ADC`, `PWM`, `SPI`, `UART` and `Timer` on the STM32MP157C-DK2, for now: see what's next above.
 - No vsync: fast full-screen animations can tear.
 - The TCP REPL has no password: it listens only on the USB network.
 
-MicroPython, LVGL and the LVGL binding of PyDevices,
-[omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) (built from the
-[Copper-And-Code fork](https://github.com/Copper-And-Code/omnipython-lvgl)), do the hard work. MIT license.
+Built on [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) (contributor:
+[#6](https://github.com/PyDevices/omnipython-lvgl/pull/6),
+[#58](https://github.com/PyDevices/omnipython-lvgl/pull/58),
+[#60](https://github.com/PyDevices/omnipython-lvgl/pull/60)).
+MicroPython and LVGL do the hard work. MIT license.

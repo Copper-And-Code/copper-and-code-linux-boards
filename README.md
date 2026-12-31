@@ -189,6 +189,7 @@ See [the STM32MP157C-DK2](docs/stm32mp157c-dk2.md).
 Honestly, today:
 
 - Two boards, both STM32MP1: the STM32MP135F-DK tested, the STM32MP157C-DK2 working. The parts for other Linux boards are written but not tried on one yet.
+- Since 2026-12-31 the build has omnipython-lvgl 9.6.4, tried on a PC and not yet on the boards. The last code tried on both is [796b766](https://github.com/Copper-And-Code/copper-and-code-linux-boards/commit/796b766).
 - Start-up takes about 33 s on the stock OpenSTLinux image (a smaller image is planned).
 - `machine` has `Pin`, `I2C`, `ADC`, `PWM`, `SPI`, `UART` and `Timer`; not yet `WDT` and `Pin.irq`: see what's next above. Without an MCU, timing is Linux's.
 - No vsync: fast full-screen animations can tear.
@@ -198,10 +199,12 @@ Honestly, today:
 
 ## Credits
 
-[MicroPython](https://micropython.org), [LVGL](https://lvgl.io) and the LVGL binding of
-PyDevices, [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) (built from the
-[Copper-And-Code fork](https://github.com/Copper-And-Code/omnipython-lvgl)), do the hard work;
-GStreamer plays the audio of the examples.
+Built on [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) (contributor:
+[#6](https://github.com/PyDevices/omnipython-lvgl/pull/6),
+[#58](https://github.com/PyDevices/omnipython-lvgl/pull/58),
+[#60](https://github.com/PyDevices/omnipython-lvgl/pull/60)).
+[MicroPython](https://micropython.org) and [LVGL](https://lvgl.io) do the hard work; GStreamer
+plays the audio of the examples.
 
 ## Website
 
