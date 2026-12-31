@@ -21,7 +21,17 @@ Both this driver and `touch_evdev.py` are frozen. Keep `.frozen` at the start of
 REPL services. Before a soft-reset `execve`, `mpyrepl` closes inherited descriptors above stderr so
 that DRM and input devices do not leak across restarts.
 
+## Ctrl-C
+
+A Ctrl-C reaches the program, once, and the screen goes on, as the contract says. The REPL's
+pseudo-terminal turns it into a `SIGINT`, and MicroPython raises `KeyboardInterrupt` in the main
+thread only. LVGL and the callbacks of the application (an `lv.timer`, an event) run in the display's
+thread, so a Ctrl-C that arrives during one does not end it: the callback finishes, and the main
+program gets the `KeyboardInterrupt`. On the RP2350 and ESP32 boards it can end the callback.
+
 ## Tests
 
 `tests/hil/t11_mp135_display.py` checks the physical DRM panel, touch, backlight and
 `stop()`/`start()`; `tests/hil/t12_mp135_performance.py` measures full-screen rendering throughput.
+`tests/hil/test_ctrlc.py` sends 60 Ctrl-C while the screen is drawn, and 60 more while LVGL also runs
+a Python callback of the program, and checks that each reaches the program once.
