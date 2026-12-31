@@ -820,8 +820,8 @@ their READMEs, with the logs.</p>
 <h2 id="what-they-share">What they share<a class="headerlink" href="#what-they-share" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>MicroPython v1.29.0 and LVGL 9.6.</strong> Built on
-  <a href="https://github.com/PyDevices/omnipython-lvgl">omnipython-lvgl</a>, from the Copper-And-Code fork at
-  the same commit, tag <code>v9.6.3-cac.1</code>, on both.</li>
+  <a href="https://github.com/PyDevices/omnipython-lvgl">omnipython-lvgl</a>, at the same commit on both, the
+  release v9.6.4 (the MCU boards' images up to v0.1.19 have our fork of 9.6.3, with the same LVGL).</li>
 <li><strong>The same <code>display_driver</code>.</strong> <code>import display_driver</code> is all an application needs; the names
   (<code>WIDTH</code>, <code>HEIGHT</code>, <code>start()</code>, <code>stop()</code>, <code>running()</code>, ...) and what a Ctrl-C does are the same
   (<a href="../display-driver/">the contract</a>). An app written for an MCU board runs unchanged on a Linux
