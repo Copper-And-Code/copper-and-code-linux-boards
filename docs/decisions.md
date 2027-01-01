@@ -48,3 +48,6 @@ for a PC, and the PC build passed the smoke test, `tests/host/` and `tests/hil/t
 stand-in for the screen. If a board shows a fault, the pin goes back to `2e14f26`.
 
 Copper and Code Studio's simulator still builds `2e14f26` on this date.
+
+2026-12-31, later the same day: Studio moved to `4e54885` too
+([#38](https://github.com/Copper-And-Code/copper-and-code-studio/pull/38)).
