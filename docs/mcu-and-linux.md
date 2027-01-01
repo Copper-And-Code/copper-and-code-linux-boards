@@ -3,7 +3,8 @@
 Copper and Code runs the same MicroPython and LVGL on two kinds of boards:
 
 - **MCU boards**, in [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards):
-  RP2350, ESP32-S3, ESP32-P4, STM32H743 and STM32F769 boards with a touch panel;
+  RP2350, ESP32-S3, ESP32-P4 and STM32H743 boards with a touch panel, and an STM32F769 one, the
+  STM32F769I-DISCO, in development, in no release yet;
 - **Linux boards**, in this repository: the STM32MP135F-DK and the STM32MP157C-DK2, two
   STM32MP1 boards running OpenSTLinux.
 
