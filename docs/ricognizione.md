@@ -5,9 +5,13 @@ Date: 2026-11-17
 Scope: the no-hardware reconnaissance defined by the project plan. No board was flashed or
 contacted. No upstream source was modified.
 
-This is a personal project by Nunzio Raciti, who works at STMicroelectronics. It is not part of
-that work, uses public documentation only, and is not sponsored or endorsed by ST or by any other
-manufacturer.
+A personal, experimental project for makers. Its author works at STMicroelectronics,
+which makes this board; the project is not part of that work and uses public
+documentation only. It is not sponsored or endorsed by ST or by any other manufacturer
+of the boards and chips named here; their names only identify the hardware.
+
+It is not affiliated with or endorsed by MicroPython, LVGL or PyDevices, whose names
+belong to their owners.
 
 ## 1. Outcome and decisions still required
 
